@@ -12,6 +12,19 @@ h1{font-size:20px;margin:4px 0}.mut{color:var(--mut);font-size:13px}
 .c h2{font-size:15px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .u{color:var(--ac);font-weight:600;font-size:13px}.o{margin:6px 0 0}.o b{white-space:nowrap}
 ul{margin:4px 0 0;padding-left:20px;color:var(--mut);font-size:14px}
+
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,var(--bg)),var(--bg) 260px) no-repeat,var(--bg)}
+h1{color:var(--ac)}
+#h{font-size:22px}
+#p,#n{background:var(--ac);color:#fff;border-color:var(--ac)}
+#t{border-color:var(--ac);color:var(--ac);font-weight:600}
+.c{border-left:6px solid var(--k);background:linear-gradient(90deg,color-mix(in srgb,var(--k) 9%,var(--card)),var(--card) 55%)}
+.c h2{color:var(--k)}
+.c h2 button{border-color:var(--k);color:var(--k);background:var(--card)}
+.c .u{color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);display:inline-block;padding:2px 8px;border-radius:6px;margin-top:2px}
+.c .o b{color:var(--k)}
+.k0{--k:#1f7a5c}.k1{--k:#2563b8}.k2{--k:#d9731a}.k3{--k:#7b3fb8}.k4{--k:#c0392b}.k5{--k:#0e8f9a}.k6{--k:#c2306f}
+@media (prefers-color-scheme:dark){.k0{--k:#5fd1a8}.k1{--k:#7fb0f5}.k2{--k:#f5a35c}.k3{--k:#c39bf0}.k4{--k:#f07f72}.k5{--k:#5fd0da}.k6{--k:#f08ab8}}
 </style></head><body><div class="w">
 <div class="bar"><button id="p">◀ Önceki</button><button id="t">Bu hafta</button><button id="n">Sonraki ▶</button><input type="date" id="d"></div>
 <h1 id="h"></h1><div class="mut" id="s"></div><div id="out"></div>
@@ -39,7 +52,7 @@ function render(){
   const hp=C[c].hpw||2,it=slots[c].slice(hp*wi,hp*wi+hp),seen=new Set(),rows=[];
   for(const x of it){const id=x.o?x.o.code:x.u;if(seen.has(id))continue;seen.add(id);rows.push(x)}
   if(!rows.length){if(C[c].pad===false)continue;rows.push({u:'Okul Temelli Planlama / Genel Tekrar',o:null})}
-  const el=document.createElement('div');el.className='c';
+  const el=document.createElement('div');el.className='c k'+(Object.keys(C).indexOf(c)%7);
   let txt=[],h='';
   for(const r of rows){
    h+=`<div class="u">${r.u}</div>`;
