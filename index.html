@@ -1,10 +1,10 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Haftalık Kazanımlar</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f6f5c"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kazanımlar"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Haftalık Kazanımlar</title>
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--mut:#6b6b66;--ln:#e2e2dc;--ac:#1f6f5c}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#20201e;--fg:#ecece8;--mut:#9a9a94;--ln:#33332f;--ac:#5fc2a6}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif}
-.w{max-width:820px;margin:0 auto;padding:16px}
+.w{max-width:820px;margin:0 auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 button,input{font:inherit;padding:6px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
 h1{font-size:20px;margin:4px 0}.mut{color:var(--mut);font-size:13px}
@@ -56,4 +56,5 @@ document.getElementById('n').onclick=()=>{cur=add(cur,7);render()};
 document.getElementById('t').onclick=()=>{cur=mon(new Date());render()};
 document.getElementById('d').onchange=e=>{if(e.target.value){cur=mon(D(e.target.value));render()}};
 render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
